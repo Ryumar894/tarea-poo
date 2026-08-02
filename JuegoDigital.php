@@ -2,7 +2,7 @@
 
 require_once 'Videojuego.php';
 
-// Clase derivada
+// Clase derivada que representa un videojuego digital
 class JuegoDigital extends Videojuego{
 
     public $tamanoGB;
@@ -15,15 +15,35 @@ class JuegoDigital extends Videojuego{
 
     }
 
-    // Sobrescribe el metodo de la clase padre
+    // Implementación del método abstracto
     public function obtenerInfo(){
 
-        return parent::obtenerInfo() .
-        "Tamaño de descarga: {$this->tamanoGB} GB\n";
+        return "Juego: {$this->titulo}\n" .
+               "Plataforma: {$this->plataforma}\n" .
+               "Precio: $ {$this->precio}\n" .
+               "Stock: {$this->stock}\n" .
+               "Tamaño de descarga: {$this->tamanoGB} GB\n";
 
     }
 
-    // Metodo exclusivo
+    // Implementación del método de la interfaz
+    public function vender(){
+
+        if($this->stock > 0){
+
+            $this->stock--;
+
+            echo "Venta exitosa del juego digital {$this->titulo}\n";
+
+        }else{
+
+            echo "No hay licencias disponibles de {$this->titulo}\n";
+
+        }
+
+    }
+
+    // Método exclusivo
     public function descargar(){
 
         echo "Descargando {$this->titulo}...\n";

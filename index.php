@@ -7,59 +7,48 @@ echo "<pre>";
 
 echo "=========== SISTEMA DE INVENTARIO DE VIDEOJUEGOS ===========\n\n";
 
-// Crear objetos de las clases derivadas
-$juego1 = new JuegoFisico(
-    "The Witcher 3",
-    "PC",
-    29.99,
-    3,
-    "Estante A"
-);
+// Se crea un arreglo de tipo Videojuego
+// Aquí se demuestra el polimorfismo
+$inventario = [
 
-$juego2 = new JuegoDigital(
-    "Street Fighter 6",
-    "PS5",
-    59.99,
-    2,
-    80
-);
+    new JuegoFisico(
+        "The Witcher 3",
+        "PC",
+        29.99,
+        3,
+        "Estante A"
+    ),
 
-// Mostrar informacion
-echo "Informacion de los videojuegos:\n\n";
+    new JuegoDigital(
+        "Street Fighter 6",
+        "PS5",
+        59.99,
+        2,
+        80
+    )
 
-echo $juego1->obtenerInfo();
-echo "\n";
+];
 
-echo $juego2->obtenerInfo();
-echo "\n";
+echo "Información del inventario\n\n";
 
-echo "-----------------------------------------\n";
+foreach($inventario as $juego){
 
-// Vender juegos
-echo "Procesando ventas:\n\n";
+    echo $juego->obtenerInfo();
 
-$juego1->vender();
-$juego2->vender();
+    $juego->vender();
 
-echo "\n-----------------------------------------\n";
+    echo "-----------------------------------------\n";
 
-// Mostrar informacion actualizada
-echo "Inventario actualizado:\n\n";
+}
 
-echo $juego1->obtenerInfo();
-echo "\n";
+// Métodos exclusivos
 
-echo $juego2->obtenerInfo();
-echo "\n";
+echo "\nMétodos exclusivos\n\n";
 
-echo "-----------------------------------------\n";
+$inventario[0]->enviarSucursal();
 
-// Metodos exclusivos
-echo "Metodos exclusivos de las clases derivadas:\n\n";
-
-$juego1->enviarSucursal();
-
-$juego2->descargar();
+$inventario[1]->descargar();
 
 echo "</pre>";
+
 ?>

@@ -1,7 +1,9 @@
 <?php
 
-// Clase base
-class Videojuego {
+require_once 'Vendible.php';
+
+// Clase abstracta que representa un videojuego
+abstract class Videojuego implements Vendible{
 
     public $titulo;
     public $plataforma;
@@ -18,29 +20,8 @@ class Videojuego {
 
     }
 
-    // Metodo para mostrar informacion
-    public function obtenerInfo(){
-
-        return "Juego: {$this->titulo} | Plataforma: {$this->plataforma} | Precio: $ {$this->precio} | Stock: {$this->stock} unidades\n";
-
-    }
-
-    // Metodo para vender un juego
-    public function vender(){
-
-        if($this->stock > 0){
-
-            $this->stock--;
-
-            echo "Venta exitosa de {$this->titulo}\n";
-
-        }else{
-
-            echo "No hay stock de {$this->titulo}\n";
-
-        }
-
-    }
+    // Método abstracto que cada clase hija debe implementar
+    abstract public function obtenerInfo();
 
 }
 

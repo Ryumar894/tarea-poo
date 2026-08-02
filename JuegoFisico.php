@@ -2,30 +2,48 @@
 
 require_once 'Videojuego.php';
 
-// Clase derivada que hereda de Videojuego
+// Clase derivada que representa un videojuego físico
 class JuegoFisico extends Videojuego{
 
     public $ubicacion;
 
-    // Constructor de la clase hija
     public function __construct($titulo,$plataforma,$precio,$stock,$ubicacion){
 
-        // Reutiliza el constructor de la clase padre
         parent::__construct($titulo,$plataforma,$precio,$stock);
 
         $this->ubicacion = $ubicacion;
 
     }
 
-    // Sobrescribe el metodo obtenerInfo
+    // Implementación del método abstracto
     public function obtenerInfo(){
 
-        return parent::obtenerInfo() .
-        "Ubicacion en tienda: {$this->ubicacion}\n";
+        return "Juego: {$this->titulo}\n" .
+               "Plataforma: {$this->plataforma}\n" .
+               "Precio: $ {$this->precio}\n" .
+               "Stock: {$this->stock}\n" .
+               "Ubicación: {$this->ubicacion}\n";
 
     }
 
-    // Metodo exclusivo
+    // Implementación del método de la interfaz
+    public function vender(){
+
+        if($this->stock > 0){
+
+            $this->stock--;
+
+            echo "Venta exitosa del juego físico {$this->titulo}\n";
+
+        }else{
+
+            echo "No hay stock de {$this->titulo}\n";
+
+        }
+
+    }
+
+    // Método exclusivo
     public function enviarSucursal(){
 
         echo "El juego {$this->titulo} fue enviado a otra sucursal.\n";
