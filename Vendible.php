@@ -1,10 +1,8 @@
 <?php
 
 // Interfaz que define el comportamiento de venta
-interface Vendible{
-
+interface Vendible {
     public function vender();
-
 }
 
 ?>

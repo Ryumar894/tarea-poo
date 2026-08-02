@@ -7,10 +7,8 @@ echo "<pre>";
 
 echo "=========== SISTEMA DE INVENTARIO DE VIDEOJUEGOS ===========\n\n";
 
-// Se crea un arreglo de tipo Videojuego
-// Aquí se demuestra el polimorfismo
+// Se crea un arreglo de tipo Videojuego (Demostración de Polimorfismo)
 $inventario = [
-
     new JuegoFisico(
         "The Witcher 3",
         "PC",
@@ -18,7 +16,6 @@ $inventario = [
         3,
         "Estante A"
     ),
-
     new JuegoDigital(
         "Street Fighter 6",
         "PS5",
@@ -26,27 +23,20 @@ $inventario = [
         2,
         80
     )
-
 ];
 
 echo "Información del inventario\n\n";
 
-foreach($inventario as $juego){
-
+foreach ($inventario as $juego) {
     echo $juego->obtenerInfo();
-
     $juego->vender();
-
     echo "-----------------------------------------\n";
-
 }
 
 // Métodos exclusivos
-
 echo "\nMétodos exclusivos\n\n";
 
 $inventario[0]->enviarSucursal();
-
 $inventario[1]->descargar();
 
 echo "</pre>";

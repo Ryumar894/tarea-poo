@@ -3,26 +3,23 @@
 require_once 'Vendible.php';
 
 // Clase abstracta que representa un videojuego
-abstract class Videojuego implements Vendible{
+abstract class Videojuego implements Vendible {
 
-    public $titulo;
-    public $plataforma;
-    public $precio;
-    public $stock;
+    public string $titulo;
+    public string $plataforma;
+    public float $precio;
+    public int $stock;
 
-    // Constructor de la clase base
-    public function __construct($titulo, $plataforma, $precio, $stock){
-
+    // Constructor con tipos explícitos
+    public function __construct(string $titulo, string $plataforma, float $precio, int $stock) {
         $this->titulo = $titulo;
         $this->plataforma = $plataforma;
         $this->precio = $precio;
         $this->stock = $stock;
-
     }
 
     // Método abstracto que cada clase hija debe implementar
-    abstract public function obtenerInfo();
-
+    abstract public function obtenerInfo(): string;
 }
 
 ?>
